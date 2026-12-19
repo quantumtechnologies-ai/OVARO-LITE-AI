@@ -1,0 +1,41 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Temporary extraction and build files
+.install_temp/
+build/
+dist/
+*.egg-info/
+
+# Backups
+*.bak
+*.backup
+*.old
+
+# Generated audio
+*.wav
+*.mp3
+*.ogg
+
+# Model binaries and voice assets
+models/**/*.onnx
+models/**/*.bin
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+
+# Dependency installers
+*.whl

@@ -1,0 +1,79 @@
+{
+  "language": "English",
+  "category": "Gen Z slang",
+  "version": 1,
+  "entries": [
+    {
+      "term": "lowkey",
+      "meaning": "To express something subtly or with mild intensity.",
+      "example": "I'm lowkey excited.",
+      "tone": "informal"
+    },
+    {
+      "term": "highkey",
+      "meaning": "To express something openly or strongly.",
+      "example": "I'm highkey excited.",
+      "tone": "informal"
+    },
+    {
+      "term": "rizz",
+      "meaning": "Charisma or skill at charming someone.",
+      "example": "He's got serious rizz.",
+      "tone": "informal"
+    },
+    {
+      "term": "delulu",
+      "meaning": "Playful slang for delusional or unrealistic thinking.",
+      "example": "I'm being delulu about that opportunity.",
+      "tone": "playful"
+    },
+    {
+      "term": "cooked",
+      "meaning": "In trouble, exhausted, or in a very difficult situation.",
+      "example": "I'm cooked for tomorrow's exam.",
+      "tone": "informal"
+    },
+    {
+      "term": "ate",
+      "meaning": "Did something exceptionally well.",
+      "example": "She ate that performance.",
+      "tone": "informal"
+    },
+    {
+      "term": "no cap",
+      "meaning": "A way to say something is true or honest.",
+      "example": "That movie was amazing, no cap.",
+      "tone": "informal"
+    },
+    {
+      "term": "bet",
+      "meaning": "An informal way to agree or say okay.",
+      "example": "Meet at six? Bet.",
+      "tone": "informal"
+    },
+    {
+      "term": "mid",
+      "meaning": "Mediocre or unimpressive.",
+      "example": "The sequel was mid.",
+      "tone": "informal"
+    },
+    {
+      "term": "sus",
+      "meaning": "Suspicious or questionable.",
+      "example": "That explanation sounds sus.",
+      "tone": "informal"
+    },
+    {
+      "term": "it's giving",
+      "meaning": "Used to describe the impression or vibe something creates.",
+      "example": "It's giving retro style.",
+      "tone": "informal"
+    },
+    {
+      "term": "main character energy",
+      "meaning": "A confident attitude that makes someone feel central to their own story.",
+      "example": "That entrance had main character energy.",
+      "tone": "informal"
+    }
+  ]
+}
