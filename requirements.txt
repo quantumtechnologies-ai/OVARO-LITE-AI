@@ -1,0 +1,9 @@
+# OVARO LITE AI - minimal Python dependencies (Termux/Android)
+# Install: pip install -r requirements.txt
+#
+# Notes:
+# - onnxruntime package name/availability may vary by Android/Termux arch.
+# - TTS (speech/tts.py) also requires local Kokoro model+voice assets
+#   (NOT included; see docs/SETUP.md) and Termux:API for playback.
+numpy
+onnxruntime
