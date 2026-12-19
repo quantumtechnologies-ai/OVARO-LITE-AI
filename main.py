@@ -1,68 +1,15 @@
-from core.intent.engine import understand
-from core.scheduler.session import SessionManager
-from core.conversation.context import ConversationContext
-from core.conversation.personality import PersonalityEngine
+"""OVARO LITE AI - thin CLI adapter.
 
-WAKE_PHRASE = "hey ovaro"
+Application-layer adapter only: I/O and process lifecycle.
+Core behavior lives in core.orchestrator.Orchestrator.
+"""
 
-session = SessionManager(timeout=300)
-context = ConversationContext()
-personality = PersonalityEngine()
-
-
-def process(text):
-    text = text.strip()
-
-    if session.check_timeout():
-        context.clear()
-        print("OVARO: Back to sleep mode.")
-
-    if not session.active:
-        if text.lower() == WAKE_PHRASE:
-            session.wake()
-            return personality.wake()
-        return None
-
-    if text.lower() in ("sleep", "go to sleep"):
-        session.sleep()
-        context.clear()
-        return "Alright, I'll go quiet until you call me again."
-
-    if text.lower() == "exit":
-        session.sleep()
-        context.clear()
-        return "Closing the prototype. See you."
-
-    session.touch()
-
-    if text.lower().startswith("ovaro "):
-        text = text[6:].strip()
-
-    follow_up = context.resolve(text)
-
-    if follow_up:
-        if follow_up["answer"] == "no_question":
-            return personality.no_question()
-
-        if follow_up["answer"] == "yes":
-            return (
-                "You confirmed the request, but actual execution "
-                "is not implemented yet."
-            )
-
-        return personality.choose([
-            "Alright, cancelled.",
-            "No problem. I'll leave that alone.",
-            "Okay, we're not doing that.",
-            "Got it. Request cancelled."
-        ])
-
-    result = understand(text)
-    return personality.reply(result["intent"], result["target"])
+from core.orchestrator import Orchestrator
 
 
 def main():
-    print("OVARO LITE AI — CORE v0.3")
+    orchestrator = Orchestrator()
+    print("OVARO LITE AI — CORE v0.4")
     print("Type 'Hey Ovaro' to wake up.")
     print("Type 'sleep' to sleep or 'exit' to close.")
     print("--------------------------------")
@@ -74,12 +21,12 @@ def main():
             print("\nOVARO: Prototype closed.")
             break
 
-        response = process(text)
+        response = orchestrator.handle_text(text)
 
-        if response:
-            print("OVARO:", response)
+        if response.text:
+            print("OVARO:", response.text)
 
-        if text.strip().lower() == "exit":
+        if response.should_exit:
             break
 
 
